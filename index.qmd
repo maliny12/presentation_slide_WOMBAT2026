@@ -185,7 +185,7 @@ generate_alt_text(
 
 ::: {style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);"}
 ![](man/qr.png){fig-alt="QR code for resources" width="1200px"}
-Scan the QR code to explore the Shiny app and the `plotnarrate` R package.
+Scan the QR code to access the Shiny app and **plotnarrate**.
 :::
 
 
