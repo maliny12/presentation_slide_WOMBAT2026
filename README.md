@@ -1,6 +1,6 @@
 
-# arrow-dplyr
+# Presentation slides for WOMBAT 2026
 
-This is a brief, 10 min lightning talk for the DataThread conference by Voltron Data.
+This is a brief, 10 min lightning talk for WOMBAT 2026 conference by Maliny Po.
 
-[![Title slide screenshot](index-img.png)](https://jthomasmock.github.io/arrow-dplyr/)
+[![Title slide screenshot](man/title_slide_screenshot.png)](https://www.malinypo.com/altText-projects/)

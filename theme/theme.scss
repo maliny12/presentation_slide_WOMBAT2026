@@ -1,3 +1,14 @@
 /*-- scss:defaults --*/
 
 $code-block-bg: #F5F5F5;
+
+.reveal div.sourceCode pre code.has-line-highlights>span.highlight-line {
+    background-color: #fff3a0;
+    /* pale yellow highlighter */
+    font-weight: bold;
+}
+
+
+.reveal div.sourceCode pre code.has-line-highlights>span:not(.highlight-line) {
+    opacity: 1;
+}

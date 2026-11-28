@@ -28,3 +28,12 @@ h1 {
 .author, .date {
   font-size: 34px;
 }
+
+.reveal div.sourceCode pre code.has-line-highlights>span.highlight-line {
+  background-color: #fff3a0 !important;
+}
+
+/* keep all other lines at full opacity */
+.reveal div.sourceCode pre code.has-line-highlights>span:not(.highlight-line) {
+  opacity: 1 !important;
+}
