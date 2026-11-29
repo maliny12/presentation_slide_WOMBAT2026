@@ -5,7 +5,7 @@ format:
     theme: ["theme/q-theme.scss"]
     slide-number: c/t
     logo: "man/plotnarrate-hex.png"
-    footer: "[malinypo.com/altText-projects](https://www.malinypo.com/altText-projects/)"
+    footer: "[numbats.github.io/altText-projects/](https://numbats.github.io/altText-projects/)"
     code-copy: true
     center-title-slide: false
     include-in-header: heading-meta.html
@@ -31,19 +31,18 @@ execute:
 
 <br>
 
-### `r fontawesome::fa("globe", fill = "black")` &nbsp; [malinypo.com/altText-projects](https://www.malinypo.com/altText-projects/)
+### `r fontawesome::fa("globe", fill = "black")` &nbsp; [numbats.github.io/altText-projects/](https://numbats.github.io/altText-projects/)
 
 ![](man/plotnarrate-hex.png){.absolute top=425 left=1100 width="400"}
 
 
-
-## `Alternative Text (alt text)`
+## `What is alt text?`
 
 > A concise written description of an image or graphic that communicates its meaning and purpose to people using screen readers.
 
 ![](man/altText-example.png){fig-align="center" fig-alt="Example of alt text"}
 
-## `Existing tool: BrailleR`
+## `What is out there: BrailleR`
 
 > Extracts relevant information from a graphical object and presents the results in text or HTML format.
 
@@ -63,47 +62,58 @@ PlottedFig <- hist(RandomX, main = "")
 BrailleR::VI(PlottedFig)
 ```
 
-## `Multiple Inputs for Alt Text Generation`
+## `Our framework`
 
 ::: {style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(1.75);"}
-![](man/input_type.png){fig-alt="Example of different inputs"}
+![](man/input_type.png){fig-alt="Example of different inputs" width="90%"}
 :::
 
-## `Alt Text Generation Workflow`
+## `Our purposed workflow`
+
+::: {style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(1.75);"}
+![](man/workflow1.png){fig-alt="Workflow showing how ellmer combines a plot image, source code, and reference text to generate alt text using an OpenAI model."}
+:::
+
+## `Our purposed workflow`
 
 ::: {style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(1.75);"}
 ![](man/workflow.png){fig-alt="Workflow showing how ellmer combines a plot image, source code, and reference text to generate alt text using an OpenAI model."}
 :::
 
-## `Interactive Demo: Shiny App`
+## `A prototype`
 
 ::: {style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);"}
 ![](man/shinyapp.gif){fig-alt="Demo of the Shiny app: selecting a dataset updates the plot and summary table" style="transform: scale(1.5);"}
 :::
 
-## `plotnarrate` ![](man/plotnarrate-hex.png){style="float: right; margin-left: 40px; margin-bottom: 5px;" height="200px" fig-alt=""}
+## `From Prototype to Package` ![](man/plotnarrate-hex.png){style="float: right; margin-left: 40px; margin-bottom: 5px;" height="200px" fig-alt=""}
 
 <div style="clear: both;"></div>
 
+::: {.callout-note appearance="simple" icon=true}
+**plotnarrate** is a demo R package to generate alt-text for:
 
-> A demo **R package** for automatically generating alt text from Quarto (QMD), R Markdown (RMD), and image files. The `generate_alt_text()` function combines ellmer and BrailleR to generate descriptions of statistical graphics.
+- QMD/RMD files
+- Images
+:::
+
+:::: {.columns}
 
 ::: {.column width="50%"}
 ```{r, eval=FALSE, echo=TRUE}
 #| code-line-numbers: "3"
 # Quarto/R Markdown document as input
 generate_alt_text(
-    flnm = "report.qmd",
-    outfile = "alt-text.txt",
-    openai_model = "gpt-5.1",
-    api = api,
-    user_instruct = "Keep it concise"
+  flnm = "report.qmd",
+  outfile = "alt-text.txt",
+  openai_model = "gpt-5.1",
+  api = api,
+  user_instruct = "Keep it concise"
 )
 ```
-
 :::
-::: {.column width="50%"}
 
+::: {.column width="50%"}
 ```{r, eval=FALSE, echo=TRUE}
 #| code-line-numbers: "3"
 # Image file as input
@@ -115,31 +125,19 @@ generate_alt_text(
   user_instruct = "Keep it concise"
 )
 ```
-
 :::
 
+::::
 
-## `Demo: Quarto Input`
-
-::: {.column width="50%"}
-
-<p>
-  <img src="man/sample_input_qmd.png" alt="Sample Input" >
-</p>
-
-:::
-
-::: {.column width="49%"}
+## `Demo: Quarto input`
 
 <p align="center">
-  <img src="man/sample_output_qmd.png" alt="Output from generate_alt_text based on QMD/RMD input">
+  <img src="man/qmd.png" alt="Sample alt-text based on the QMD input" width = "90%">
 </p>
 
-:::
+
 
 ## `Demo: Individual Image Inputs`
-
-
 
 ```{r, eval=FALSE, echo=TRUE}
 #| code-line-numbers: "10"
