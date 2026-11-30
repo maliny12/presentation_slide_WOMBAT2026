@@ -241,20 +241,21 @@ Maliny Po, Dianne Cook, Heather Turner, A. Jonathan R. Godfrey
 Tick marks for the x-axis are at: -3, -2, -1, 0, 1, 2, and 3 
 There are a total of 500 elements for this variable.
 Tick marks for the y-axis are at: 0, 20, 40, 60, 80, and 100 
-It has 12 bins with equal widths, starting at -3 and ending at 3 .
+It has 13 bins with equal widths, starting at -3 and ending at 3.5 .
 The mids and counts for the bins are:
-mid = -2.75  count = 2 
-mid = -2.25  count = 5 
-mid = -1.75  count = 21 
-mid = -1.25  count = 52 
-mid = -0.75  count = 71 
-mid = -0.25  count = 103 
-mid = 0.25  count = 93 
-mid = 0.75  count = 85 
-mid = 1.25  count = 35 
-mid = 1.75  count = 20 
-mid = 2.25  count = 10 
-mid = 2.75  count = 3</code></pre>
+mid = -2.75  count = 3 
+mid = -2.25  count = 4 
+mid = -1.75  count = 19 
+mid = -1.25  count = 50 
+mid = -0.75  count = 80 
+mid = -0.25  count = 89 
+mid = 0.25  count = 99 
+mid = 0.75  count = 90 
+mid = 1.25  count = 32 
+mid = 1.75  count = 21 
+mid = 2.25  count = 9 
+mid = 2.75  count = 3 
+mid = 3.25  count = 1</code></pre>
 </div>
 </div>
 <img data-src="index_files/figure-revealjs/unnamed-chunk-2-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"></section><section id="our-framework" class="slide level2"><h2><code>Our framework</code></h2>
@@ -285,7 +286,7 @@ mid = 2.75  count = 3</code></pre>
 <i class="callout-icon"></i>
 </div>
 <div class="callout-content">
-<p><strong>plotnarrate</strong> is a demo R package to generate alt-text for</p>
+<p><strong>plotnarrate</strong> is a demo R package to generate alt-text for:</p>
 <ul>
 <li>QMD/RMD files</li>
 <li>Images</li>
@@ -317,13 +318,15 @@ mid = 2.75  count = 3</code></pre>
 <span id="cb5-8"><a href="" aria-label="8"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div></div>
-</section><section id="demo-quarto-input" class="slide level2"><h2><code>Demo: Quarto input</code></h2>
-<p align="center">
-<img src="man/qmd.png" alt="Sample alt-text based on the QMD input" width="90%"></p>
-</section><section id="demo-individual-image-inputs" class="slide level2"><h2><code>Demo: Individual Image Inputs</code></h2>
+</section><section id="from-prototype-to-package-1" class="slide level2"><h2>
+<code>From Prototype to Package</code> <img data-src="man/plotnarrate-hex.png" style="float: right; margin-left: 40px; margin-bottom: 5px;" alt="" height="200">
+</h2>
+<div style="clear: both;">
+
+</div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" data-code-line-numbers="10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-label="1"></a>image_path <span class="ot">&lt;-</span> <span class="fu">list.files</span>(<span class="st">"plots"</span>, <span class="at">full.names =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb6-2"><a href="" aria-label="2"></a><span class="co">#&gt; "plots/1.png"  "plots/10.png"  "plots/20.png" ....</span></span>
+<span id="cb6-2"><a href="" aria-label="2"></a><span class="co">#&gt; "plots/fig-horsepower.png"  "plots/fig-cylinder.png"  ....</span></span>
 <span id="cb6-3"><a href="" aria-label="3"></a></span>
 <span id="cb6-4"><a href="" aria-label="4"></a><span class="co"># Generate alt text for each image separately</span></span>
 <span id="cb6-5"><a href="" aria-label="5"></a><span class="fu">generate_alt_text</span>(</span>
@@ -335,8 +338,13 @@ mid = 2.75  count = 3</code></pre>
 <span id="cb6-11"><a href="" aria-label="11"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p align="center">
-<img src="man/sample_output_image.png" alt="Sample alt-text based on the image input" width="50%"></p>
-</section><section id="demo-combined-image-inputs" class="slide level2"><h2><code>Demo: Combined Image Inputs</code></h2>
+<img src="man/sample_output_image.png" alt="Sample alt-text based on the image input"></p>
+</section><section id="from-prototype-to-package-2" class="slide level2"><h2>
+<code>From Prototype to Package</code> <img data-src="man/plotnarrate-hex.png" style="float: right; margin-left: 40px; margin-bottom: 5px;" alt="" height="200">
+</h2>
+<div style="clear: both;">
+
+</div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7" data-code-line-numbers="7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-label="1"></a><span class="co"># Generate a single description from multiple images</span></span>
 <span id="cb7-2"><a href="" aria-label="2"></a><span class="fu">generate_alt_text</span>(</span>
@@ -348,10 +356,58 @@ mid = 2.75  count = 3</code></pre>
 <span id="cb7-8"><a href="" aria-label="8"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p align="center">
-<img src="man/sample_output_image_combined.png" alt="Sample alt-text based on the image input" width="50%"></p>
-</section><section id="thank-you" class="slide level2"><h2>Thank you!</h2>
-<div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
-<p><img data-src="man/qr.png" alt="QR code for resources" width="1200"> Scan the QR code to access the Shiny app and <strong>plotnarrate</strong>.</p>
+<img src="man/sample_output_image_combined.png" alt="Sample alt-text based on the image input" width="90%"></p>
+</section><section id="demo-quarto-input" class="slide level2"><h2><code>Demo: Quarto input</code></h2>
+<p align="center">
+<img src="man/qmd.png" alt="Sample alt-text based on the QMD input" width="70%"></p>
+</section><section id="pop-quiz-quess-the-input" class="slide level2"><h2><code>Pop Quiz:  Quess the input 🤔</code></h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Option A</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb8-2"><a href="" aria-label="2"></a></span>
+<span id="cb8-3"><a href="" aria-label="3"></a><span class="fu">ggplot</span>(mtcars, <span class="fu">aes</span>(wt, mpg)) <span class="sc">+</span></span>
+<span id="cb8-4"><a href="" aria-label="4"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb8-5"><a href="" aria-label="5"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:50%;">
+<p><strong>Option B</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="man/1AKO-cropped.png" class="quarto-figure quarto-figure-center" height="300"></p>
+</figure>
+</div>
+</div></div>
+<div class="callout callout-note callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Generated Alt Text</strong></p>
+</div>
+<div class="callout-content">
+<p>Scatterplot showing 32 large solid points distributed across an unlabeled x-axis from 2 to 5 and an unlabeled y-axis from 10 to 30, overlaid with a linear regression (lm) smooth and a narrow 95% confidence band that covers only a small central portion of the plot. The points appear roughly aligned along an increasing trend captured by the fitted line, suggesting a positive linear relationship between the two variables; no strong outliers or distinct clusters are evident.</p>
+</div>
+</div>
+</div>
+<div class="fragment">
+<div class="callout callout-tip callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p><strong>Answer:</strong> Both!</p>
+</div>
+</div>
+</div>
+</div>
+</section><section id="thank-you" class="slide level2 center"><h2>Thank you!</h2>
+<div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; width: 80%;">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="man/qr.png" class="quarto-figure quarto-figure-center" alt="QR code linking to the Shiny app and plotnarrate resources" width="400"></p>
+</figure>
+</div>
+<p>Scan the QR code to access the Shiny app and <strong>plotnarrate</strong>.</p>
 </div>
 
 </section>

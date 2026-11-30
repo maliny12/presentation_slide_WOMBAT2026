@@ -129,21 +129,15 @@ generate_alt_text(
 
 ::::
 
-## `Demo: Quarto input`
+## `From Prototype to Package` ![](man/plotnarrate-hex.png){style="float: right; margin-left: 40px; margin-bottom: 5px;" height="200px" fig-alt=""}
 
-<p align="center">
-  <img src="man/qmd.png" alt="Sample alt-text based on the QMD input" width = "90%">
-</p>
-
-
-
-## `Demo: Individual Image Inputs`
+<div style="clear: both;"></div>
 
 ```{r, eval=FALSE, echo=TRUE}
 #| code-line-numbers: "10"
 
 image_path <- list.files("plots", full.names = TRUE)
-#> "plots/1.png"  "plots/10.png"  "plots/20.png" ....
+#> "plots/fig-horsepower.png"  "plots/fig-cylinder.png"  ....
 
 # Generate alt text for each image separately
 generate_alt_text(
@@ -156,10 +150,12 @@ generate_alt_text(
 ```
 
 <p align="center">
-  <img src="man/sample_output_image.png" alt="Sample alt-text based on the image input" width = "50%">
+  <img src="man/sample_output_image.png" alt="Sample alt-text based on the image input">
 </p>
 
-## `Demo: Combined Image Inputs`
+## `From Prototype to Package` ![](man/plotnarrate-hex.png){style="float: right; margin-left: 40px; margin-bottom: 5px;" height="200px" fig-alt=""}
+
+<div style="clear: both;"></div>
 
 ```{r, eval=FALSE, echo=TRUE}
 #| code-line-numbers: "7"
@@ -175,14 +171,58 @@ generate_alt_text(
 ```
 
 <p align="center">
-  <img src="man/sample_output_image_combined.png" alt="Sample alt-text based on the image input" width = "50%">
+  <img src="man/sample_output_image_combined.png" alt="Sample alt-text based on the image input" width = "90%">
 </p>
 
 
-## Thank you!
+## `Demo: Quarto input`
 
-::: {style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);"}
-![](man/qr.png){fig-alt="QR code for resources" width="1200px"}
+<p align="center">
+  <img src="man/qmd.png" alt="Sample alt-text based on the QMD input" width = "70%">
+</p>
+
+
+## `Pop Quiz:  Quess the input 🤔`
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Option A**
+
+```r
+library(ggplot2)
+
+ggplot(mtcars, aes(wt, mpg)) +
+  geom_point() +
+  geom_smooth(method = "lm")
+```
+:::
+
+::: {.column width="50%"}
+**Option B**
+
+![](man/1AKO-cropped.png){fig-align="center" height="300"}
+:::
+
+::::
+
+::: {.callout-note appearance="simple"}
+## Generated Alt Text
+Scatterplot showing 32 large solid points distributed across an unlabeled x-axis from 2 to 5 and an unlabeled y-axis from 10 to 30, overlaid with a linear regression (lm) smooth and a narrow 95% confidence band that covers only a small central portion of the plot. The points appear roughly aligned along an increasing trend captured by the fitted line, suggesting a positive linear relationship between the two variables; no strong outliers or distinct clusters are evident.
+:::
+
+::: {.fragment}
+::: {.callout-tip appearance="simple"}
+**Answer:** Both! 
+:::
+:::
+
+
+## Thank you! {.center}
+
+::: {style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; width: 80%;"}
+![](man/qr.png){fig-alt="QR code linking to the Shiny app and plotnarrate resources" width="400px" fig-align="center"}
+
 Scan the QR code to access the Shiny app and **plotnarrate**.
 :::
 
