@@ -182,7 +182,7 @@ generate_alt_text(
 </p>
 
 
-## `Pop Quiz:  Quess the input 🤔`
+## `Pop Quiz: Guess the input 🤔`
 
 :::: {.columns}
 
