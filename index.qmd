@@ -36,13 +36,21 @@ execute:
 ![](man/plotnarrate-hex.png){.absolute top=425 left=1100 width="400"}
 
 
-## `What is alt text?`
+## `What is Alt Text?`
 
 > A concise written description of an image or graphic that communicates its meaning and purpose to people using screen readers.
 
 ![](man/altText-example.png){fig-align="center" fig-alt="Example of alt text"}
 
-## `What is out there: BrailleR`
+## `What Makes Effective Alt Text for Statistical Plots?`
+
+- Plot type: Identify the type of visualisation.
+- Variables: Describe the variables being visualised and their roles. 
+- Data range: Summarise the range and scale of the data.
+- Aspect ratio: Describe the plot's aspect ratio and other relevant visual characteristics.
+- Key statistical takeaway: Highlight the main patterns, trends, relationships, or statistical findings.
+
+## `What Is Out There: BrailleR`
 
 > Extracts relevant information from a graphical object and presents the results in text or HTML format.
 
@@ -62,36 +70,36 @@ PlottedFig <- hist(RandomX, main = "")
 BrailleR::VI(PlottedFig)
 ```
 
-## `Our framework`
+## `Our Framework`
 
 ::: {style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(1.75);"}
 ![](man/input_type.png){fig-alt="Example of different inputs" width="90%"}
 :::
 
-## `Our purposed workflow`
+## `Our Purposed Workflow`
 
 ::: {style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(1.75);"}
 ![](man/workflow1.png){fig-alt="Workflow showing how ellmer combines a plot image, source code, and reference text to generate alt text using an OpenAI model."}
 :::
 
-## `Our purposed workflow`
+## `Our Purposed Workflow`
 
 ::: {style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(1.75);"}
 ![](man/workflow.png){fig-alt="Workflow showing how ellmer combines a plot image, source code, and reference text to generate alt text using an OpenAI model."}
 :::
 
-## `A prototype`
+## `A Prototype`
 
 ::: {style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);"}
 ![](man/shinyapp.gif){fig-alt="Demo of the Shiny app: selecting a dataset updates the plot and summary table" style="transform: scale(1.5);"}
 :::
 
-## `From Prototype to Package` ![](man/plotnarrate-hex.png){style="float: right; margin-left: 40px; margin-bottom: 5px;" height="200px" fig-alt=""}
+## `From Prototype to R Package` ![](man/plotnarrate-hex.png){style="float: right; margin-left: 40px; margin-bottom: 5px;" height="200px" fig-alt=""}
 
 <div style="clear: both;"></div>
 
 ::: {.callout-note appearance="simple" icon=true}
-**plotnarrate** is a demo R package to generate alt-text for:
+**plotnarrate** is a demo R package to generate alt text for:
 
 - QMD/RMD files
 - Images
@@ -129,7 +137,7 @@ generate_alt_text(
 
 ::::
 
-## `From Prototype to Package` ![](man/plotnarrate-hex.png){style="float: right; margin-left: 40px; margin-bottom: 5px;" height="200px" fig-alt=""}
+## `From Prototype to R Package` ![](man/plotnarrate-hex.png){style="float: right; margin-left: 40px; margin-bottom: 5px;" height="200px" fig-alt=""}
 
 <div style="clear: both;"></div>
 
@@ -153,7 +161,7 @@ generate_alt_text(
   <img src="man/sample_output_image.png" alt="Sample alt-text based on the image input">
 </p>
 
-## `From Prototype to Package` ![](man/plotnarrate-hex.png){style="float: right; margin-left: 40px; margin-bottom: 5px;" height="200px" fig-alt=""}
+## `From Prototype to R Package` ![](man/plotnarrate-hex.png){style="float: right; margin-left: 40px; margin-bottom: 5px;" height="200px" fig-alt=""}
 
 <div style="clear: both;"></div>
 
@@ -175,14 +183,14 @@ generate_alt_text(
 </p>
 
 
-## `Demo: Quarto input`
+## `Demo: Quarto Input`
 
 <p align="center">
   <img src="man/qmd.png" alt="Sample alt-text based on the QMD input" width = "70%">
 </p>
 
 
-## `Pop Quiz: Guess the input 🤔`
+## `Pop Quiz: Guess the Input 🤔`
 
 :::: {.columns}
 
@@ -217,13 +225,38 @@ Scatterplot showing 32 large solid points distributed across an unlabeled x-axis
 :::
 :::
 
+## `Generated Text Is Not Always Perfect`
 
-## Thank you! {.center}
+::: {.callout-note appearance="simple"}
+The input is a simulated residual plot with a polynomial pattern and **constant variance**.
+:::
+
+![](man/sample_hellucination.png)
+
+
+## Thank You! 
+
 
 ::: {style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; width: 80%;"}
+
+::: {.column width="50%"}
+
+![](man/images.png){fig-alt="Hex sticker for R Consortium" width="400px" fig-align="center"}
+
+This work was supported by the R Consortium through its [ISC](https://r-consortium.org/all-projects/2023-group-2.html#accessibility-enhancements-for-the-r-journal) funding programme, for the project “Accessibility Enhancements for the R Journal”
+
+:::
+
+::: {.column width="50%"}
+
+
 ![](man/qr.png){fig-alt="QR code linking to the Shiny app and plotnarrate resources" width="400px" fig-align="center"}
 
 Scan the QR code to access the Shiny app and **plotnarrate**.
+
 :::
+
+:::
+
 
 
