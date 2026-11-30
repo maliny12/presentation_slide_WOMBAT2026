@@ -228,7 +228,7 @@ Scatterplot showing 32 large solid points distributed across an unlabeled x-axis
 ## `Generated Text Is Not Always Perfect`
 
 ::: {.callout-note appearance="simple"}
-The input is a simulated residual plot with a polynomial pattern and **constant variance**.
+The input is a simulated residual plot generated from a polynomial function and **constant variance**.
 :::
 
 ![](man/sample_hellucination.png)
@@ -243,7 +243,7 @@ The input is a simulated residual plot with a polynomial pattern and **constant 
 
 ![](man/images.png){fig-alt="Hex sticker for R Consortium" width="400px" fig-align="center"}
 
-This work was supported by the R Consortium through its [ISC](https://r-consortium.org/all-projects/2023-group-2.html#accessibility-enhancements-for-the-r-journal) funding programme, for the project “Accessibility Enhancements for the R Journal”
+This work was supported by the R Consortium through its [ISC](https://r-consortium.org/all-projects/2023-group-2.html#accessibility-enhancements-for-the-r-journal) funding programme, for the project “Accessibility Enhancements for the R Journal”.
 
 :::
 
